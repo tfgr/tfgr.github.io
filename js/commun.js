@@ -2,7 +2,6 @@
 import { etat, enregistree, changer } from './etat.js'
 
 const LINKEDIN = 'https://www.linkedin.com/in/thomas-fougerousse/'
-const EMAIL = ['thomas.fougerousse.pro', 'gmail.com'] // [avant l'arobase, après] : l'adresse n'est assemblée qu'au clic, contre les robots
 
 export const ic = (nom) => `<svg class="ic" aria-hidden="true"><use href="/images/icones.svg#${nom}"/></svg>`
 export const boutonLanterne = () =>
@@ -12,23 +11,11 @@ export const boutonLanterne = () =>
 export const contacts = (plus = '') => `<div class="contacts">
   ${LINKEDIN
     ? `<a class="btn second" href="${LINKEDIN}" target="_blank" rel="noopener">in · LinkedIn</a>`
-    : '<a class="btn second" aria-disabled="true" title="Profil à venir">in · LinkedIn</a>'}
-  <button class="btn second" type="button" data-action="email">✉ Afficher l’e-mail</button>${plus}</div>`
+    : '<a class="btn second" aria-disabled="true" title="Profil à venir">in · LinkedIn</a>'}${plus}</div>`
 
 export function basculerLanterne() {
   changer({ sombre: !etat.sombre })
   document.querySelectorAll('[data-action="lanterne"]').forEach((b) => b.setAttribute('aria-pressed', etat.sombre))
-}
-
-function afficherEmail(bouton) {
-  const p = document.createElement(bouton.classList.contains('btn') ? 'p' : 'span')
-  p.className = 'email'
-  if (EMAIL[0]) {
-    const a = document.createElement('a')
-    a.textContent = EMAIL.join('@'); a.href = 'mailto:' + a.textContent
-    p.append('✉ ', a)
-  } else p.textContent = '✉ adresse à venir'
-  bouton.replaceWith(p)
 }
 
 // Fiches de projet : la boîte « Me contacter » (Échap, clic à côté ou ✕ la ferment).
@@ -46,7 +33,6 @@ function meContacter() {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action]')
   if (b?.dataset.action === 'lanterne') basculerLanterne()
-  if (b?.dataset.action === 'email') afficherEmail(b)
   if (b?.dataset.action === 'me-contacter') meContacter()
 })
 
