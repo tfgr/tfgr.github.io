@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" class="theme-clair">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ludolink · Thomas Fougerousse</title>
+  <meta name="description" content="Ludolink : une appli web qui relie les joueurs aux lieux où l’on joue, près de chez eux.">
+  <meta property="og:title" content="Ludolink · Thomas Fougerousse">
+  <meta property="og:description" content="Ludolink : une appli web qui relie les joueurs aux lieux où l’on joue, près de chez eux.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/images/icone.png">
+  <link rel="preload" href="/polices/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/jetons.css">
+  <link rel="stylesheet" href="/css/composants.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<main class="vue defilant">
+<div class="defile">
+  <header class="haut"><a class="rond" href="/" data-retour aria-label="Retour" title="Retour"><svg class="ic" aria-hidden="true"><use href="/images/icones.svg#retour"/></svg></a><nav class="bascule" aria-label="Campagne" data-partie hidden><a href="/campagne/#fiche">Fiche</a><a href="/campagne/#carte">Carte</a></nav><span class="espace"></span><span data-lanterne hidden></span></header>
+  <div class="table">
+    <article class="projet">
+      <div class="duo entete"><figure class="capture"><img src="/images/etudes/ludolink-accueil.webp" alt="L’accueil de Ludolink, en pièces de puzzle"><figcaption>L’accueil</figcaption></figure><figure class="capture"><img src="/images/etudes/ludolink-carte.webp" alt="La carte des lieux ludiques autour de Nantes"><figcaption>La carte des lieux</figcaption></figure></div>
+      <img class="logo-projet clair" src="/images/etudes/ludolink-logo.svg" alt="Logo de Ludolink" width="250" height="150"><img class="logo-projet sombre" src="/images/etudes/ludolink-logo-nuit.svg" alt="Logo de Ludolink" width="250" height="150">
+      <small>PROJET PERSONNEL · APPLI WEB · VERSION ALPHA</small>
+      <h1>Ludolink</h1>
+      <dl class="reperes">
+        <div><dt>Durée</dt><dd>Depuis 09/2026 · en ligne, en version alpha</dd></div>
+        <div><dt>Outils</dt><dd>Excalidraw, maquette HTML, React, Supabase, GitHub, Claude Code</dd></div>
+        <div><dt>Liens</dt><dd class="liens"><a class="lien-lieu actif" href="https://app.ludolink.fr" target="_blank" rel="noopener">L’appli Ludolink<span aria-hidden="true">↗</span></a><a class="lien-lieu actif" href="https://ludolink.fr" target="_blank" rel="noopener">Le site Ludolink<span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Compétences</dt><dd class="competences"><ul><li>UI/UX</li><li>Prototypage</li><li>IA</li><li>MVP</li></ul></dd></div>
+      </dl>
+      <section><h2>Contexte</h2><p>Arrivé dans une nouvelle ville, j’ai eu du mal à trouver où jouer. De là est né Ludolink : une appli web gratuite, qui mène les joueurs vers les lieux ludiques près de chez eux et aide les associations et les bars à jeux à faire connaître leurs soirées.</p><p>Ludolink est aujourd’hui en version alpha : l’appli est en ligne, et je la teste avec un club de jeux avant de l’ouvrir plus largement.</p></section>
+      <section><h2>La mission</h2><p>Permettre à un joueur de trouver une soirée et de s’y inscrire en quelques gestes, et à un organisateur de la publier et de suivre ses inscrits, sans jongler entre Facebook, Discord et WhatsApp.</p><p>J’ai mené tout le projet : étude de l’existant, parcours, wireframes, maquette, règles du produit et marque. Le code a été produit avec Claude Code (vibe coding).</p></section>
+      <section><h2>Démarche</h2>
+        <ol class="etapes">
+          <li><h3>1. Enquête</h3><p>J’ai regardé ce qui était déjà proposé sur le marché, et mené des enquêtes auprès de boutiques, de bars et d’associations pour recueillir leurs besoins. J’y ai ajouté mon propre ressenti et mes observations.</p></li>
+          <li><h3>2. Deux parcours, joueur et organisateur</h3><p>Les wireframes suivent deux personnes : le joueur qui trouve une soirée, et l’organisateur qui la publie. L’inscription se fait par e-mail et code reçu, sans mot de passe : un joueur de passage ne doit pas abandonner en route.</p></li>
+          <li><h3>3. Une maquette qui fait référence</h3><p>Tout changement passe d’abord par la maquette, et l’appli doit lui être conforme. Une refonte complète, tentée à part, s’est trop éloignée de l’appli réelle : je l’ai arrêtée, et la maquette évolue depuis par petites touches.</p></li>
+          <li><h3>4. Tester avant de lancer</h3><p>Je joue chaque parcours pas à pas avant de le mettre en ligne. L’appli entre maintenant en phase de test avec un club de jeux.</p></li>
+        </ol>
+      </section>
+      <section><h2>Ce que j’ai appris</h2><p>Dire non fait partie du design : chaque fonction écartée a rendu l’appli plus simple à expliquer. Et, la prochaine fois, je mettrai l’appli plus tôt entre les mains de vrais joueurs.</p></section>
+      <div class="boutons-projet"><button class="btn" type="button" data-action="me-contacter">✉ Me contacter</button><a class="btn second" href="/" data-retour><svg class="ic" aria-hidden="true"><use href="/images/icones.svg#retour"/></svg>Revenir</a></div>
+    </article>
+  </div>
+</div>
+</main>
+<script type="module" src="/js/commun.js"></script>
+</body>
+</html>

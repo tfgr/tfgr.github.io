@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" class="theme-clair">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haati · Thomas Fougerousse</title>
+  <meta name="description" content="Haati sur Game Park : repenser l’interface d’un jeu de duel et scripter son tutoriel.">
+  <meta property="og:title" content="Haati · Thomas Fougerousse">
+  <meta property="og:description" content="Haati sur Game Park : repenser l’interface d’un jeu de duel et scripter son tutoriel.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/images/icone.png">
+  <link rel="preload" href="/polices/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/jetons.css">
+  <link rel="stylesheet" href="/css/composants.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<main class="vue defilant">
+<div class="defile">
+  <header class="haut"><a class="rond" href="/" data-retour aria-label="Retour" title="Retour"><svg class="ic" aria-hidden="true"><use href="/images/icones.svg#retour"/></svg></a><nav class="bascule" aria-label="Campagne" data-partie hidden><a href="/campagne/#fiche">Fiche</a><a href="/campagne/#carte">Carte</a></nav><span class="espace"></span><span data-lanterne hidden></span></header>
+  <div class="table">
+    <article class="projet">
+      <figure class="capture entete"><img src="/images/etudes/haati-entete.webp" alt="Haati, le duel des maharajas : l’éléphant et le tigre, et la boîte du jeu"></figure>
+      <small>TUTORIEL DU JEU HAATI · GAME PARK</small>
+      <h1>Haati</h1>
+      <dl class="reperes">
+        <div><dt>Durée</dt><dd>15 jours</dd></div>
+        <div><dt>Outils</dt><dd>Notion, Atelier d’interface, VS Code, GitHub, Claude Code, framework Game Park</dd></div>
+        <div><dt>Liens</dt><dd class="liens"><a class="lien-lieu actif" href="https://game-park.com/fr/board-games/haati" target="_blank" rel="noopener">Haati sur Game Park<span aria-hidden="true">↗</span></a><a class="lien-lieu actif" href="https://www.tikieditions.com/haati/" target="_blank" rel="noopener">Tiki Éditions, l’éditeur<span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Compétences</dt><dd class="competences"><ul><li>UI/UX</li><li>Prototypage</li><li>IA</li><li>Conception de tutoriel</li></ul></dd></div>
+      </dl>
+      <section><h2>Contexte</h2><p>Haati est un jeu de duel adapté en version numérique sur Game Park. J’ai eu l’opportunité de contribuer à la réalisation de son interface et à l’intégralité de son tutoriel.</p></section>
+      <section><h2>La mission</h2><p>Repenser l’interface et scripter un tutoriel afin d’accompagner les nouveaux joueurs dans l’apprentissage des règles.</p><figure class="capture"><img loading="lazy" src="/images/etudes/haati-partie.webp" alt="Une partie de Haati sur Game Park, en plein duel"></figure></section>
+      <section><h2>Démarche</h2>
+        <ol class="etapes">
+          <li><h3>1. Prendre connaissance du dépôt et des process</h3><p>Prise en main du dépôt du jeu et des process de l’équipe Game Park.</p></li>
+          <li><h3>2. Étudier la règle et la transcrire à l’écran</h3><p>Étude des règles du jeu, puis leur retranscription dans l’interface, pour une sensation de jeu au plus proche du réel ; et le script d’apprentissage du tutoriel.</p></li>
+          <li><h3>3. Relever ce qui gêne, et l’améliorer</h3><p>Placement des cartes, boutons, animations, aides : 49 retours UX relevés dans Notion, puis traités un par un. Par exemple, le duel se joue en grand, au centre de la table, et les cartes qui font gagner un jeton s’illuminent avant qu’il ne rejoigne le joueur.</p></li>
+          <li><h3>4. Construire le tutoriel, duel après duel</h3><p>Quatre duels scriptés, pour découvrir les règles petit à petit, puis le joueur termine la manche librement. À chaque étape, l’élément dont on parle est mis en avant.</p></li>
+        </ol>
+      </section>
+      <section><h2>Ce que j’ai appris</h2><p>Penser le design d’interface dans le cadre d’un tutoriel destiné à un jeu de société ; découvrir Claude Code.</p></section>
+      <div class="boutons-projet"><button class="btn" type="button" data-action="me-contacter">✉ Me contacter</button><a class="btn second" href="/" data-retour><svg class="ic" aria-hidden="true"><use href="/images/icones.svg#retour"/></svg>Revenir</a></div>
+    </article>
+  </div>
+</div>
+</main>
+<script type="module" src="/js/commun.js"></script>
+</body>
+</html>

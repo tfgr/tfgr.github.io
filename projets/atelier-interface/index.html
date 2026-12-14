@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" class="theme-clair">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier d’interface · Thomas Fougerousse</title>
+  <meta name="description" content="L’Atelier d’interface : un outil pour maquetter l’interface d’un jeu de société numérique à partir de sa règle.">
+  <meta property="og:title" content="Atelier d’interface · Thomas Fougerousse">
+  <meta property="og:description" content="L’Atelier d’interface : un outil pour maquetter l’interface d’un jeu de société numérique à partir de sa règle.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/images/icone.png">
+  <link rel="preload" href="/polices/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/jetons.css">
+  <link rel="stylesheet" href="/css/composants.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<main class="vue defilant">
+<div class="defile">
+  <header class="haut"><a class="rond" href="/" data-retour aria-label="Retour" title="Retour"><svg class="ic" aria-hidden="true"><use href="/images/icones.svg#retour"/></svg></a><nav class="bascule" aria-label="Campagne" data-partie hidden><a href="/campagne/#fiche">Fiche</a><a href="/campagne/#carte">Carte</a></nav><span class="espace"></span><span data-lanterne hidden></span></header>
+  <div class="table">
+    <article class="projet">
+      <figure class="capture entete"><img src="/images/etudes/atelier-interface.webp" alt="L’Atelier d’interface en l’état : la table de Haati à l’échelle, le matériel à poser et les alertes"></figure>
+      <small>OUTIL PERSONNEL · MAQUETTE D’INTERFACE · 2026</small>
+      <h1>Atelier d’interface</h1>
+      <dl class="reperes">
+        <div><dt>Durée</dt><dd>Depuis 10/2026 · figé en l’état</dd></div>
+        <div><dt>Outils</dt><dd>Navigateur, VS Code, GitHub, Claude Code</dd></div>
+        <div><dt>Compétences</dt><dd class="competences"><ul><li>UI/UX</li><li>Prototypage</li><li>IA</li></ul></dd></div>
+      </dl>
+      <section><h2>Contexte</h2><p>En travaillant sur Haati pour Game Park, j’ai voulu concevoir la disposition d’un jeu avant de la coder. J’ai créé l’Atelier d’interface : un outil pour maquetter l’interface d’un jeu de société numérique à partir de sa règle.</p></section>
+      <section><h2>Problème</h2><p>Une disposition qui semble juste sur un grand écran peut devenir illisible sur un téléphone : cartes trop petites pour être lues, boutons trop petits pour le doigt. Et pour en essayer une autre, il fallait modifier le code, relancer, regarder, recommencer.</p></section>
+      <section><h2>Mon rôle</h2><p>J’ai conçu l’outil : ses fonctions, son écran et ses règles de lisibilité. Je l’ai utilisé sur un vrai jeu et j’ai décidé de chaque évolution. Le code a été produit avec Claude Code (vibe coding).</p></section>
+      <section><h2>Démarche</h2>
+        <ol class="etapes">
+          <li><h3>1. Penser en centimètres, comme le jeu</h3><p>La table du jeu à l’échelle, comme sur Game Park : on voit la taille réelle d’une carte une fois la table réduite sur un téléphone.</p></li>
+          <li><h3>2. Indicateurs</h3><p>Pour avoir un retour direct sur les proportions et les règles d’accessibilité, j’ai intégré à l’outil des alertes visuelles : on voit tout de suite si un élément ne répond pas aux critères définis.</p></li>
+          <li><h3>3. Tester, faire preuve d’agilité</h3><p>L’outil ne cesse de s’améliorer. Utilisé pour mes projets, il me permet d’agencer le matériel d’un jeu et de créer rapidement une interface, sans perdre en lisibilité.</p></li>
+        </ol>
+      </section>
+      <section><h2>Ce que j’ai appris</h2><p>Un outil se conçoit comme une interface : séparer le moment où l’on constate de celui où l’on corrige a changé ma façon de relire.</p></section>
+      <div class="boutons-projet"><button class="btn" type="button" data-action="me-contacter">✉ Me contacter</button><a class="btn second" href="/" data-retour><svg class="ic" aria-hidden="true"><use href="/images/icones.svg#retour"/></svg>Revenir</a></div>
+    </article>
+  </div>
+</div>
+</main>
+<script type="module" src="/js/commun.js"></script>
+</body>
+</html>

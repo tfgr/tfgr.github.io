@@ -1,0 +1,167 @@
+/* Base des pages, puis ce qui est propre au site en ligne. */
+* { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+html.theme-sombre { color-scheme: dark; }
+body { margin: 0; line-height: 1.5; container-type: inline-size; background: var(--fond); font-family: var(--corps); }
+.vue { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100vh; height: 100dvh; overflow: hidden; }
+
+/* Pages qui défilent (CV, fiches de projet). */
+.vue.defilant { display: block; height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
+.vue.defilant > .defile { height: auto; overflow: visible; }
+
+.lu-seul { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* Narrateur : l'expression est donnée par le script (--pose) ; le texte s'écrit lettre par lettre, la place de la suite est
+   déjà réservée pour que la bulle ne change pas de taille. */
+.narrateur::before { background-image: var(--pose); }
+.narrateur .reste { visibility: hidden; }
+
+/* Bouton Recruter : une seule zone dorée, découpée à droite selon la dernière pièce posée. */
+.fragments::before { clip-path: var(--zone-or); }
+.fragments::after { clip-path: var(--ombre-or); }
+
+/* La brume et le tracé, quand une quête vient d'être accomplie. */
+.theme-sombre .sur-carte .brume { filter: brightness(.34) saturate(1.6) hue-rotate(185deg); }
+.theme-sombre .sur-carte .brume .nuage { filter: none; }
+.nuage.part { animation: nuage-part 1.4s .3s ease-in forwards; }
+@keyframes nuage-part { to { opacity: 0; transform: translateX(30%); } }
+.etape.arrive { animation: etape-arrive .6s 1.5s ease-out both; }
+@keyframes etape-arrive { from { opacity: 0; scale: .6; } }
+@media (prefers-reduced-motion: reduce) { .nuage.part { animation: none; opacity: 0; } .etape.arrive { animation: none; } }
+
+/* Fenêtre d'une quête : son texte défile si l'écran est petit, les gains restent en place. */
+.quete-texte { min-height: 0; overflow-y: auto; display: grid; gap: var(--e-12); align-content: start; padding-left: var(--e-4); }
+.quete-texte p { margin: 0; }
+.quete-texte > * { min-width: 0; }
+
+/* Liens et boutons du CV. */
+.lien-bouton { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+a[aria-disabled="true"] { opacity: .65; cursor: default; }
+.jeton[aria-pressed="true"] { background: var(--lueur); }
+
+/* Téléphone : rien ne défile, rien ne passe sous le narrateur. La bande du narrateur laisse passer les touchers autour de la bulle. */
+.vue > .bas { pointer-events: none; }
+.vue > .bas > .narrateur { pointer-events: auto; }
+.vue:has(> .bas .btn.symbole) .table:has(.jeu.voir-fiche) { padding-bottom: 128px; }
+.feuille:has(> .quete-texte) { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.feuille:has(> .quete-texte) > :is(.fermer, small) { grid-area: 1 / 1; }
+.feuille:has(> .quete-texte) > small { align-self: center; padding-right: 48px; }
+.feuille .visuel.couverture { height: clamp(72px, 12vh, 110px); }
+.quete-corps { gap: var(--e-8); }
+.recit p { line-height: 1.4; }
+.feuille:has(> .quete-texte) { gap: var(--e-8); padding-top: var(--e-16); }
+.feuille:has(> .quete-texte) > .fermer { z-index: 1; }
+.quete-texte { gap: var(--e-8); }
+
+/* Accueil sans lanterne : pas de barre du haut. */
+.vue > .defile:has(> .haut[hidden]) { grid-template-rows: minmax(0, 1fr); }
+.tuto .tiroir { z-index: 1; }
+
+/* Récompenses d'une quête : toujours sur une ligne, jusqu'à cinq. */
+.btn.gains { padding: 0 var(--e-8); gap: var(--e-8); }
+.btn.gains > span { white-space: nowrap; padding: var(--e-4) var(--e-8); }
+.btn.gains:has(> span:nth-child(5):not(.note-main)) { gap: var(--e-4); }
+.btn.gains:has(> span:nth-child(5):not(.note-main)) > span { padding: 2px 6px; font-size: .875rem; }
+.vue:has(> .bas) .feuille:has(> .deja-accomplie) { padding-bottom: 136px; }
+
+/* Sous une fenêtre, les notes manuscrites du tutoriel se cachent. */
+[inert] .note-main { display: none; }
+.carte-projet { text-decoration: none; }
+
+/* Téléphones peu hauts : les fenêtres se resserrent ; ce qui ne tient vraiment pas défile dans la fenêtre. */
+.details { min-height: 0; overflow-y: auto; }
+@media (max-height: 700px) and (max-width: 899px) {
+  .feuille { gap: var(--e-8); padding-top: var(--e-12); }
+  .feuille .fermer { width: 36px; height: 36px; }
+  .feuille :is(.recit p, .quete-texte p) { font-size: .9375rem; line-height: 1.3; }
+  .feuille .recit { gap: 6px; }
+  .feuille .visuel.couverture { height: 64px; }
+  .donneurs { gap: var(--e-12); padding-top: var(--e-12); }
+  .donneur { min-height: 56px; padding-block: var(--e-4); }
+  .feuille .competences { gap: var(--e-4); margin-top: 0; }
+  .feuille .competences li { padding: 2px 10px; }
+  .feuille .competences ul { gap: 6px; }
+  .details, .details li { gap: 2px; }
+  .details li { padding-bottom: var(--e-4); }
+  .vue:has(> .bas) .feuille:is(:has(> .gains), :has(> .deja-accomplie)) { padding-bottom: 136px; }
+  .vue:has(> .bas .btn.symbole) .table:has(.jeu.voir-fiche) { padding-bottom: 134px; }
+}
+@media (max-height: 760px) and (max-width: 899px) { .feuille .recit p { font-size: .9375rem; line-height: 1.3; } }
+@media (max-height: 650px) and (max-width: 899px) { .fiche { gap: .5cqh; padding-block: 1cqh; } }
+
+/* Grand écran : la fenêtre se pose au-dessus du narrateur. */
+@container (min-width: 900px) {
+  .vue:has(> .bas) > .voile:not(.centre):not(:has(.carrousel)) { padding: var(--e-24) 0 112px; }
+  .vue:has(> .bas) > .voile:not(:has(.carrousel)) > .feuille { max-height: 100%; padding: var(--e-24); }
+}
+
+/* Fiches de projet. */
+.bascule a { display: grid; place-items: center; min-height: 40px; padding: 0 var(--e-12); color: var(--doux); font-size: var(--t-etiquette); font-weight: 600; text-decoration: none; }
+.bascule a + a { border-left: 1px solid var(--trait); }
+.vue.defilant .bascule { display: inline-grid; }
+.boutons-projet { padding-top: var(--e-12); border-top: 1px solid var(--trait); }
+dialog.boite { margin: auto; border: 0; }
+dialog.boite p { margin: 0; }
+dialog.boite::backdrop { background: rgba(15, 14, 12, .6); }
+
+/* Le CV imprimé (c'est aussi le PDF : outils/pdf.mjs) : une page A4, sans les boutons. */
+.imprime { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm 15mm; }
+  html, body, .vue, .table { background: #fff !important; }
+  .haut, .cv .boutons, .cv .lien-projet, .cv-contact > :not(.imprime) { display: none !important; }
+  .cv .imprime { display: inline; }
+  .cv .ecran { display: none; }
+  .vue.defilant { min-height: 0; }
+  .parchemin.cv { --t-texte: 10pt; --t-etiquette: 9pt; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; line-height: 1.32; gap: 7pt; }
+  .parchemin.cv .rubrique { gap: 3pt; padding-top: 5pt; }
+  .parchemin.cv :is(p, h1, h2, h3) { margin: 0; }
+  .cv-ludique { gap: 4pt; }
+  .cv-ludique > li > div { gap: 0; }
+  .cv .rubrique, .cv li { break-inside: avoid; }
+}
+
+/* Tutoriel. La barre du haut : seuls les boutons sont en lumière, le vide entre eux reste dans l'ombre. */
+.tuto .haut.cible.boutons-seuls > .espace { align-self: stretch; margin: calc(-1 * var(--e-8)) calc(-1 * var(--e-8) - 2px); background: rgba(15, 14, 12, .72); }
+/* Avant la première récompense, ni puzzle ni carnet sur la fiche. */
+.pas-encore { visibility: hidden; }
+
+/* Fenêtres de quête : pas de narrateur ; la place qu'il prenait en bas revient à la fenêtre. */
+.vue > .voile.sans-narrateur > .feuille { padding-bottom: var(--e-24) !important; }
+@container (min-width: 900px) { .vue > .voile.sans-narrateur:not(.centre) { padding-bottom: var(--e-24) !important; } }
+
+/* Le puzzle incomplet : « Continuer l'aventure ! », posé sur les pièces. */
+.fragments .mot { position: relative; z-index: 3; padding: 0 var(--e-8); border-radius: 999px; background: var(--surface); color: var(--texte); font-weight: 800; white-space: nowrap; }
+
+/* La carte. Les écritures de la lanterne passent au-dessus des décors ; elles n'apparaissent qu'une fois leur coin dévoilé. */
+.chemin .inscription { z-index: 3; }
+/* Grand écran : la carte suit la hauteur de la fenêtre, et tout ce qu'elle porte suit sa largeur. Elle devient un conteneur :
+   les réglages du grand écran qui visent ce qu'elle porte sont donc repris ici. */
+@container (min-width: 900px) { .jeu .chemin { container: carte / size; } }
+@container carte (min-width: 0px) {
+  .tiroir, .zone-depart { left: 0; right: 0; }
+  .chemin .trace path.principal { stroke-width: 2.5; }
+  .sur-carte .etape[style*="--d:"]::before { width: max(48px, 15.8cqw); height: max(38px, 12.5cqw); }
+  .etape:not([style*="--d:"]) { --j: max(36px, 9.25cqw); width: var(--j); margin: calc(var(--j) / -2) 0 0 calc(var(--j) / -2); }
+  .vue .etape:not([style*="--d:"]) > i { width: var(--j); height: var(--j); }
+  .dessin-carte { width: calc(13.7cqw * var(--t, 1)); height: calc(10.8cqw * var(--t, 1)); }
+  .chemin .inscription { font-size: clamp(.72rem, 3.1cqw, 1.2rem); }
+  .chemin .etape > small { font-size: clamp(.68rem, 2.7cqw, var(--t-etiquette)); }
+}
+
+/* Logo d'un projet, en tête de sa fiche : une version par thème. */
+.logo-projet { justify-self: start; width: auto; height: 72px; }
+.theme-clair .logo-projet.sombre, .theme-sombre .logo-projet.clair { display: none; }
+
+/* Entre deux quêtes : le narrateur reste là, sans bulle ; on le touche pour qu'il dise la prochaine quête (il garde sa place). */
+.narrateur > .perso { position: absolute; left: 0; bottom: -3px; width: 80px; height: 96px; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; }
+.vue > .bas > .narrateur.muet { border-color: transparent; background: none; box-shadow: none; pointer-events: none; }
+.vue > .bas > .narrateur.muet > .perso { pointer-events: auto; }
+.narrateur.muet p { visibility: hidden; }
+/* Fondu au noir (T7c) : avant la lanterne, l'écran passe au noir et le narrateur apparaît seul. */
+.vue.obscur.noir .voile { background: rgb(5 6 10); animation: fondu-noir .6s ease both; }
+.vue.obscur.noir .voile > * { visibility: hidden; }
+.vue.noir > .bas { animation: fondu-fiche .4s .5s both; }
+@keyframes fondu-noir { from { background: rgb(5 6 10 / 0); } }
+@media (prefers-reduced-motion: reduce) { .vue.obscur.noir .voile, .vue.noir > .bas { animation: none; } }

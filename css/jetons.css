@@ -1,0 +1,45 @@
+/* Couleurs, tailles, espacements et polices du site.
+   Une couleur, un sens : or = à faire maintenant ; vert = accompli ; bleu = en cours ; rouge, ocre et violet = les trois familles.
+   Le thème sombre est celui de la lanterne allumée : elle révèle aussi les inscriptions cachées (--inscription). */
+@font-face { font-family: "Alegreya SC"; font-weight: 700; font-display: swap; src: url("/polices/alegreya-sc-700.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya SC"; font-weight: 800; font-display: swap; src: url("/polices/alegreya-sc-800.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400 800; font-display: swap; src: url("/polices/nunito.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400 800; font-style: italic; font-display: swap; src: url("/polices/nunito-italique.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 600; font-display: swap; src: url("/polices/caveat-600.woff2") format("woff2"); }
+:root { --e-4: 4px; --e-8: 8px; --e-12: 12px; --e-16: 16px; --e-24: 24px; --e-32: 32px; --e-48: 48px; }
+:root { --t-etiquette: .8125rem; --t-texte: 1rem; --t-sous-titre: 1.25rem; --t-titre: 1.5625rem; --t-grand: clamp(2rem, 9cqi, 3rem); }
+.theme-clair {
+  /* Matière */
+  --table: #b9773f; --table-img: url("/images/table-jour.webp");
+  --fond: var(--table); --surface: #f4e7c9; --zone: #d9c59b; --trait: #c8b48a;
+  --contour: #2f2219; --texte: #2f2219; --doux: #6b4a2e; --focus: #2f2219;
+  --metal: #8a8f99; --bois-clair: #c98d52; /* matières des dessins (icônes) */
+  /* Sens */
+  --accent: #f2b632; --sur-accent: #2f2219;
+  --accompli: #3f7f2b; --sur-accompli: #ffffff;
+  --en-cours: #2a70ad; --sur-en-cours: #ffffff; --nouveau: var(--en-cours);
+  --accent-texte: #8f5c00; --accompli-texte: #346a24; --en-cours-texte: #24619a; --nouveau-texte: var(--en-cours-texte);
+  --f-batir: #b8402f; --sur-f-batir: #ffffff;
+  --f-contact: #d08a2a; --sur-f-contact: #2f2219;
+  --f-numerique: #7d4da6; --sur-f-numerique: #ffffff;
+  --famille: var(--f-contact); --sur-famille: var(--sur-f-contact);
+  /* Lanterne */
+  --lueur: #f6d47a; --inscription: 0;
+  --titre: "Alegreya SC", Georgia, serif; --corps: "Nunito", system-ui, sans-serif;
+}
+.theme-sombre {
+  --table: #141b2e; --table-img: url("/images/table-nuit.webp");
+  --fond: var(--table); --surface: #26324f; --zone: #34416a; --trait: #46557f;
+  --contour: #070b16; --texte: #ece4d0; --doux: #b9b3a6; --focus: #ffd27a;
+  --metal: #8a94ad; --bois-clair: #a8865c; /* la nuit, le contour ne se voit plus sur les boutons : les aplats des icônes restent ≥ 3:1 (métal 4,2 ; bois 3,8 ; lueur 8,9 ; or 7,9) */
+  --accent: #ffc24a; --sur-accent: #1b1a18;
+  --accompli: #3f7f2b; --sur-accompli: #ffffff;
+  --en-cours: #2a70ad; --sur-en-cours: #ffffff; --nouveau: var(--en-cours);
+  --accent-texte: #ffc24a; --accompli-texte: #7dc46a; --en-cours-texte: #7fb2ec; --nouveau-texte: var(--en-cours-texte);
+  --f-batir: #a83a2b; --sur-f-batir: #ffffff;
+  --f-contact: #b97a25; --sur-f-contact: #1b1a18;
+  --f-numerique: #6f4594; --sur-f-numerique: #ffffff;
+  --famille: var(--f-contact); --sur-famille: var(--sur-f-contact);
+  --lueur: #ffd27a; --inscription: 1;
+  --titre: "Alegreya SC", Georgia, serif; --corps: "Nunito", system-ui, sans-serif;
+}
