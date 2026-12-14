@@ -91,7 +91,7 @@ export const QUETES = [
     competences: ['Travailler avec l’IA'] },
   { id: 'haati', etiquette: 'Des maharajahs', nom: 'Haati, 2026', x: 18, y: 43.1, decor: 'engrenage-livre',
     nuages: [19, 20, 22, 23, 26, 27, 29, 30], gains: { uiux: 3, dev: 1 }, rang: 'Apprenti concepteur',
-    surtitre: 'GAME PARK · 09/2026', titre: 'Haati', projet: '/projets/haati/',
+    surtitre: 'GAME PARK · 10/2026', titre: 'Haati', projet: '/projets/haati/',
     image: ['/images/etudes/haati-entete.webp', 'Haati, le duel des maharajas'],
     texte: ['Repenser l’interface et scripter un tutoriel afin d’accompagner les nouveaux joueurs dans l’apprentissage des règles.'],
     histoire: ['2026 · Haati', 'Un éditeur lui confia sa première mission.'] },
