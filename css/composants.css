@@ -461,7 +461,14 @@ img.ic { width: auto; object-fit: contain; filter: drop-shadow(0 1px 0 var(--con
 .carrousel .fleche.suiv { right: -6px; }
 .carte-projet:not(:disabled):hover, .carte-projet:not(:disabled):active { transform: none; filter: drop-shadow(0 4px 0 var(--contour)); }
 .carrousel .diapo { container-type: size; height: 100%; }
-.carrousel .carte-projet { width: min(100cqw, 100cqh * 5 / 7); height: auto; max-width: none; max-height: none; aspect-ratio: 5 / 7; }
+.carrousel .carte-projet { --l: min(100cqw, 100cqh * 5 / 7); width: var(--l); height: auto; max-width: none; max-height: none; aspect-ratio: 5 / 7; }
+/* Dans le carnet, tout suit la largeur de la carte (--l) : les % de marge se calculeraient sur la diapo, plus large. */
+.carrousel .carte-projet { padding: calc(var(--l) * .14) calc(var(--l) * .09) calc(var(--l) * .13); grid-template-rows: minmax(0, 1fr) auto calc(var(--l) * .2); }
+.carrousel .carte-projet .ruban { margin: calc(var(--l) * -.03) calc(var(--l) * -.115) 0; font-size: min(1rem, var(--l) * .075); }
+.carrousel .carte-projet .cartouche { font-size: min(.95rem, var(--l) * .065); }
+.carrousel .carte-projet .med { font-size: min(.9rem, var(--l) * .06); padding: calc(var(--l) * .025) calc(var(--l) * .03); }
+.carrousel .carte-projet .med-logo { width: min(56px, var(--l) * .2); height: min(56px, var(--l) * .2); font-size: min(.75rem, var(--l) * .05); }
+.carrousel .carte-projet.cachee .visuel { font-size: min(1.8rem, var(--l) * .14); }
 .carrousel:not([data-debut="non"]) .fleche.prec, .carrousel[data-fin="oui"] .fleche.suiv { visibility: hidden; }
 .titre-ligne { display: flex; align-items: center; justify-content: space-between; gap: var(--e-8); }
 .titre-ligne .voir-projet { flex: none; justify-self: auto; }
@@ -507,6 +514,7 @@ img.ic { width: auto; object-fit: contain; filter: drop-shadow(0 1px 0 var(--con
   .narrateur:has(> .btn.symbole.milieu) p::after { width: 48px; }
   .voile:has(.carrousel) { align-items: start; padding-top: 3%; }
   .feuille:has(> .carrousel) { width: 94%; height: calc(100% - 170px); max-height: none; }
+  .vue:has(> .bas) .feuille:has(> .carrousel) { padding-bottom: var(--e-24); } /* le narrateur est déjà sous le carnet */
   .carrousel .cartes { padding-inline: 33%; }
   .carrousel .diapo { flex-basis: 100%; padding-inline: 12px; }
   .carrousel .fleche.prec { left: 4px; }
